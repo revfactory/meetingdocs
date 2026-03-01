@@ -2,9 +2,13 @@ import { NextRequest } from "next/server";
 import OpenAI from "openai";
 import { DOCUMENT_TYPES, type DocumentType } from "@/lib/prompts";
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+function getOpenAIClient() {
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (!apiKey) {
+    throw new Error("OPENAI_API_KEY is not configured");
+  }
+  return new OpenAI({ apiKey });
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -24,6 +28,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const openai = getOpenAIClient();
     const docConfig = DOCUMENT_TYPES[documentType as DocumentType];
 
     const stream = await openai.chat.completions.create({
