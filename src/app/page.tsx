@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   ChevronDown,
 } from "lucide-react";
+import Link from "next/link";
 import TransformApp from "@/components/TransformApp";
 
 export default function Home() {
@@ -32,9 +33,9 @@ export default function Home() {
             <a href="#features" className="text-sm text-slate-400 hover:text-white hidden sm:block">
               기능
             </a>
-            <a href="#pricing" className="text-sm text-slate-400 hover:text-white hidden sm:block">
+            <Link href="/pricing" className="text-sm text-slate-400 hover:text-white hidden sm:block">
               가격
-            </a>
+            </Link>
             <button
               onClick={() => setShowApp(true)}
               className="bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors"
@@ -309,9 +310,9 @@ export default function Home() {
                   변환 이력 관리
                 </li>
               </ul>
-              <button className="block w-full text-center py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold transition-colors">
+              <Link href="/pricing" className="block w-full text-center py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold transition-colors">
                 프로 시작하기
-              </button>
+              </Link>
             </div>
             {/* Team */}
             <div className="bg-slate-800/50 p-8 rounded-2xl border border-slate-700/50">
@@ -338,9 +339,9 @@ export default function Home() {
                   5인 이상
                 </li>
               </ul>
-              <button className="block w-full text-center py-3 rounded-xl border-2 border-slate-600 font-semibold hover:bg-slate-700 transition-colors">
-                팀 문의하기
-              </button>
+              <Link href="/pricing" className="block w-full text-center py-3 rounded-xl border-2 border-slate-600 font-semibold hover:bg-slate-700 transition-colors">
+                팀 시작하기
+              </Link>
             </div>
           </div>
         </div>
